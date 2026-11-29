@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Kiara 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 15px;
+ font-family:Arial,sans-serif;text-align:center;color:#71394e;
+ background:linear-gradient(135deg,#ffe0eb,#fff0f5,#fbd0df);
+}
+header{max-width:550px;margin:25px auto}
+h1{font-size:34px;color:#c04475}
+.subtitle{font-size:16px;line-height:1.6}
+#progress{margin:20px auto;font-weight:bold}
+.bar{height:12px;background:#fff;border-radius:20px;overflow:hidden}
+#fill{height:100%;width:0;background:#e45b91;transition:.3s}
+.grid{
+ max-width:550px;margin:25px auto;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px
+}
+.day{
+ border:0;border-radius:17px;padding:17px 5px;
+ background:#fff;box-shadow:0 4px 12px #c77b9630;
+ color:#c04475;font-size:16px;font-weight:bold;
+ cursor:pointer;min-height:83px
+}
+.day span{display:block;font-size:23px;margin-bottom:5px}
+.day.locked{background:#ead5df;color:#987b89;cursor:not-allowed}
+.day.open{background:#fff}
+footer{margin:35px auto;color:#a64c72}
+#modal{
+ display:none;position:fixed;inset:0;background:#0008;
+ align-items:center;justify-content:center;padding:20px
+}
+.content{
+ background:#fff0f5;border-radius:25px;padding:30px 22px;
+ max-width:400px;width:100%;box-shadow:0 8px 30px #0002
+}
+.content h2{color:#c04475}
+#message{line-height:1.8;font-size:17px}
+.close{
+ background:#d94f86;color:white;border:0;border-radius:20px;
+ padding:12px 25px;font-size:16px;margin-top:15px
+}
+@media(max-width:360px){.grid{gap:7px}.day{padding:12px 3px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Para vos, Kiara 💗</h1>
+<div class="subtitle">
+Un calendario lleno de pequeñas sorpresas para la persona que más amo.
+<br>Un día, una sorpresa y un motivo más para recordarte cuánto te amo ❤️‍🩹
+</div>
+</header>
+
+<div id="progress">0 de 32 sorpresas descubiertas 💞</div>
+<div class="bar"><div id="fill"></div></div>
+<div class="grid" id="calendar"></div>
+
+<footer>
+Hecho con muchísimo amor, para vos, Kiara. 💗
+<br>Del 1 de diciembre al 1 de enero.
+</footer>
+
+<div id="modal">
+ <div class="content">
+  <h2 id="date"></h2>
+  <p id="message"></p>
+  <button class="close" onclick="closeModal()">Cerrar 💗</button>
+ </div>
+</div>
+
+<script>
+const surprises = [
+"Desde que llegaste a mi vida, mis días tienen algo mucho más lindo. Te amo muchísimo, hermosa. 💗",
+"Si pudiera elegir de nuevo, te volvería a elegir a vos, entre millones de personas.",
+"Gracias por cada abrazo, cada beso y cada momento que compartimos. Son recuerdos que guardo con mucho amor.",
+"Sos una de las cosas más lindas que me pasaron. Nunca dudes de lo importante que sos para mí.",
+"Me encanta poder llamarte mi novia. Estoy orgulloso de tenerte en mi vida. ❤️‍🩹",
+"No necesito que todos los días sean perfectos, solamente quiero seguir viviéndolos con vos.",
+"Tus ojitos verdes tienen algo que no puedo explicar. Me encanta mirarte y perderme en ellos.",
+"Quiero seguir conociéndote, escuchándote y aprendiendo a amarte cada día un poquito más.",
+"Gracias por ser tan buena, cariñosa, atenta y especial conmigo. Valoro muchísimo todo eso.",
+"Si hoy tuviera que darte un regalo, sería la posibilidad de que te vieras con mis ojos y entendieras lo hermosa que sos.",
+"Me hacés feliz con cosas tan simples que a veces ni te das cuenta. Te amo, Kiara.",
+"No importa dónde estemos, cualquier lugar se vuelve lindo cuando estoy con vos.",
+"Prometo seguir esforzándome para que nuestra relación crezca con amor, respeto y confianza.",
+"Quiero ser esa persona con la que puedas hablar de todo, sin miedo a que te juzgue.",
+"Cada recuerdo con vos tiene un lugar especial en mi corazón. Y quiero crear muchísimos más.",
+"Hoy quiero recordarte que sos suficiente, que sos hermosa y que merecés todo el amor del mundo.",
+"Me encanta tu forma de ser, tus detalles y esas pequeñas cosas que te hacen ser vos.",
+"No quiero una historia perfecta, quiero una historia real con vos, donde podamos aprender juntos.",
+"Gracias por elegirme y dejarme compartir tantos momentos con vos. No sabés cuánto lo valoro.",
+"Si alguna vez tenés un día difícil, quiero que recuerdes que podés contar conmigo y hablar de lo que te pasa.",
+"Te elegiría en un día lindo y también en uno complicado. Quiero que aprendamos a superar las cosas juntos.",
+"Me encanta cuando nos vemos, cuando nos abrazamos y cuando por un ratito parece que el mundo se detiene.",
+"Quiero que nunca te falten motivos para sentirte querida, valorada y respetada.",
+"Sos mi persona favorita y me encanta tener tantos recuerdos lindos con vos.",
+"Cada día que pasa encuentro una razón nueva para quererte todavía más.",
+"Gracias por formar parte de mi vida. No cambiaría por nada el haberte conocido.",
+"Quiero seguir compartiendo sueños, risas, salidas, abrazos y muchísimos momentos a tu lado.",
+"Cuando pienso en todo lo que vivimos, me dan ganas de seguir construyendo algo hermoso con vos.",
+"Mi deseo es que nunca dejemos de hablarnos con sinceridad, escucharnos y cuidarnos.",
+"Ya falta poquito para terminar este calendario, pero mis ganas de seguir creando recuerdos con vos no terminan.",
+"Feliz año nuevo, hermosa. Deseo que este nuevo año nos encuentre creciendo, aprendiendo y compartiendo mucho amor.",
+"Y llegamos al último día de este calendario. Pero esto no termina acá: quiero seguir eligiéndote, cuidándote y compartiendo mi vida con vos. Te amo muchísimo, Kiara. 💗❤️‍🩹"
+];
+
+const calendar=document.getElementById("calendar");
+const discovered=new Set();
+
+function todayDate(){
+ const now=new Date();
+ return new Date(now.getFullYear(),now.getMonth(),now.getDate());
+}
+
+function render(){
+ calendar.innerHTML="";
+ for(let i=0;i<32;i++){
+  const date=new Date(2026,11,1+i);
+  const unlocked=date<=todayDate();
+  const button=document.createElement("button");
+  button.className="day "+(unlocked?"open":"locked");
+  button.innerHTML=`<span>${unlocked?"💗":"🔒"}</span>${date.getDate()} ${date.getMonth()===11?"Dic":"Ene"}`;
+  button.disabled=!unlocked;
+  button.onclick=()=>openDay(i,date);
+  calendar.appendChild(button);
+ }
+ updateProgress();
+}
+
+function openDay(i,date){
+ document.getElementById("date").textContent=
+ "Día "+date.getDate()+" de "+(date.getMonth()===11?"diciembre":"enero")+" 💞";
+ document.getElementById("message").textContent=surprises[i];
+ document.getElementById("modal").style.display="flex";
+ discovered.add(i);
+ updateProgress();
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+function updateProgress(){
+ const count=discovered.size;
+ document.getElementById("progress").textContent=
+ count+" de 32 sorpresas descubiertas 💞";
+ document.getElementById("fill").style.width=(count/32*100)+"%";
+}
+
+render();
+</script>
+</body>
+</html>

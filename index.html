@@ -1,0 +1,76 @@
+
+const surprises = [
+["1 de diciembre","Quiero que sepas que sos una de las personas más importantes de mi vida. Te elegiría una y mil veces. 💗"],
+["2 de diciembre","Gracias por cada abrazo, cada beso y cada momento lindo que compartimos."],
+["3 de diciembre","Tu sonrisa tiene esa capacidad de mejorar hasta mis días más difíciles."],
+["4 de diciembre","Estoy orgulloso de vos y de la persona que sos. Nunca dudes de lo mucho que valés."],
+["5 de diciembre","Una de mis cosas favoritas es pasar tiempo con vos."],
+["6 de diciembre","Si pudiera volver al día en que te conocí, volvería a elegirte."],
+["7 de diciembre","Te debo un abrazo de esos que duran muchísimo. 💞"],
+["8 de diciembre","Me encanta que seas vos. No cambiaría nada de lo que te hace especial."],
+["9 de diciembre","Nunca te olvides de regalarte un ratito para hacer algo que te haga feliz."],
+["10 de diciembre","Quiero seguir creando recuerdos con vos y vivir muchísimas experiencias juntos."],
+["11 de diciembre","Gracias por tu cariño, tu paciencia y todos esos detalles que significan tanto."],
+["12 de diciembre","Si tuviste un día complicado, acordate de que estoy para escucharte."],
+["13 de diciembre","Qué suerte la mía de poder decir que sos mi novia. 💗"],
+["14 de diciembre","Voy a seguir intentando ser mejor persona y cuidar lo lindo que tenemos."],
+["15 de diciembre","Quiero que nunca te falten motivos para sentirte querida y valorada."],
+["16 de diciembre","Cada foto nuestra me recuerda lo feliz que soy cuando estoy con vos."],
+["17 de diciembre","Hoy quiero que elijas nuestra próxima salida."],
+["18 de diciembre","Tus ojitos verdes tienen algo especial, pero me enamora todo lo que sos."],
+["19 de diciembre","Lo importante es que podamos hablar, escucharnos y cuidarnos."],
+["20 de diciembre","Te mando un beso enorme y un abrazo pendiente. 💞"],
+["21 de diciembre","Gracias por dejarme conocer tu mundo y compartir tu vida conmigo."],
+["22 de diciembre","Quiero que sigamos aprendiendo juntos y construyendo algo lindo."],
+["23 de diciembre","Me encanta cuando nos reímos juntos. Esos momentos son mis favoritos."],
+["24 de diciembre","Mi deseo para esta Navidad es que tengas muchísima felicidad."],
+["25 de diciembre","Feliz Navidad, hermosa. Gracias por ser parte de mi vida. 🎄💗"],
+["26 de diciembre","Cada recuerdo con vos tiene un lugar especial en mi corazón."],
+["27 de diciembre","Siempre voy a desear que estés bien y seas feliz."],
+["28 de diciembre","Recordemos nuestro momento favorito juntos y planeemos uno nuevo."],
+["29 de diciembre","Ojalá nos queden muchísimos recuerdos hermosos por vivir."],
+["30 de diciembre","Gracias por todo lo que vivimos y por cada momento compartido."],
+["31 de diciembre","Me quedo con cada recuerdo lindo de este año. Gracias por tanto, Kiara. 💞"],
+["1 de enero","Feliz año nuevo, hermosa. Ojalá este año nos encuentre creciendo y compartiendo muchísimos momentos. Te amo. ❤️‍🩹"]
+];
+
+const calendar=document.getElementById("calendar");
+const today=new Date();
+const opened=new Set();
+
+surprises.forEach((item,i)=>{
+ const date=new Date(2026,11,i+1);
+ const button=document.createElement("button");
+ button.className="day";
+ button.innerHTML=`<strong>${i+1}</strong><span>${item[0]}</span>`;
+
+ if(today<date){
+  button.disabled=true;
+  button.innerHTML+=`<span> 🔒</span>`;
+ }
+
+ button.onclick=()=>{
+  if(today<date)return;
+  document.getElementById("title").textContent=item[0];
+  document.getElementById("message").textContent=item[1];
+  document.getElementById("modal").style.display="flex";
+  opened.add(i);
+  button.classList.add("done");
+  updateProgress();
+ };
+ calendar.appendChild(button);
+});
+
+function updateProgress(){
+ document.getElementById("fill").style.width=(opened.size/32*100)+"%";
+ document.getElementById("count").textContent=
+ opened.size+" de 32 sorpresas descubiertas 💞";
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+updateProgress();
